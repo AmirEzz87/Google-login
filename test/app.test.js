@@ -18,11 +18,11 @@ function harness({ search = params().toString(), settings = goodConfig, fetcher 
   controller.initialize();
   return { controller, view, calls, navigations };
 }
-test('shipped config is public, disabled and tied to the exact project callback', () => {
-  assert.equal(config.authorizationEndpoint, '');
+test('shipped config uses the verified isolated backend and exact project callback', () => {
+  assert.equal(config.authorizationEndpoint, 'https://kfywvpgsjdixkaspqdmf.supabase.co/functions/v1/luxidom-google-authorize');
   assert.equal(config.expectedClientId, 'luxidom-google-home');
   assert.deepEqual(config.allowedRedirectUris, [callback]);
-  assert.throws(() => validateConfig(config));
+  assert.ok(validateConfig(config));
 });
 test('valid configuration and request preserve opaque values', () => {
   assert.ok(validateConfig(goodConfig));
@@ -53,7 +53,7 @@ test('timeout also bounds stalled JSON parsing', async () => {
 test('completed submissions cannot issue a second code request', async () => { const h = harness(); await h.controller.submit(); await h.controller.submit(); assert.equal(h.calls.length, 1); });
 test('duplicate OAuth parameters rejected', () => { const p = params(); p.append('state', state); assert.throws(() => parseAuthorizationRequest(p.toString(), goodConfig)); });
 test('optional scope remains empty when omitted', () => { const p = params(); p.delete('scope'); assert.equal(parseAuthorizationRequest(p.toString(), goodConfig).scope, ''); });
-test('unconfigured frontend truthfully disables submission', async () => { const h = harness({ settings: config }); await h.controller.submit(); assert.equal(h.calls.length, 0); assert.equal(h.view.disabled, true); assert.match(h.view.messages.at(-1).text, /Account linking is not available yet/); });
+test('unconfigured frontend truthfully disables submission', async () => { const h = harness({ settings: { ...config, authorizationEndpoint: '' } }); await h.controller.submit(); assert.equal(h.calls.length, 0); assert.equal(h.view.disabled, true); assert.match(h.view.messages.at(-1).text, /Account linking is not available yet/); });
 for (const endpoint of ['http://auth.example.test/authorize','https://user:pass@auth.example.test/authorize','https://auth.example.test/authorize?key=secret', 'https://auth.example.test/authorize?', 'https://auth.example.test/authorize#']) {
   test(`unsafe endpoint rejected: ${endpoint}`, () => assert.throws(() => validateConfig({ ...goodConfig, authorizationEndpoint: endpoint })));
 }
