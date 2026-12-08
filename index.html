@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Securely connect your LUXiDOM smart home account to Google Home.">
+  <title>Connect to Google Home · LUXiDOM</title>
+  <link rel="icon" type="image/png" href="./assets/luxidom_logo.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand-panel" aria-labelledby="brand-title">
+      <a class="skip-link" href="#link-title">Skip to account linking</a>
+      <img class="logo" src="./assets/luxidom_logo.png" width="104" height="104" alt="LUXiDOM">
+      <div class="brand-content">
+        <p class="eyebrow">YOUR HOME. CONNECTED.</p>
+        <h1 id="brand-title">One home.<br><span>More possibilities.</span></h1>
+        <p class="brand-description">Bring your LUXiDOM smart home together with Google Home. Your everyday comfort, connected.</p>
+        <div class="connection" aria-label="LUXiDOM connects with Google Home"><strong>LUXiDOM</strong><span aria-hidden="true">↔</span><strong>Google Home</strong></div>
+      </div>
+      <p class="brand-footer">Smart living, made simple.</p>
+    </section>
+    <section class="form-panel" aria-labelledby="link-title">
+      <div class="form-content">
+        <p class="eyebrow blue">ACCOUNT LINKING</p>
+        <h2 id="link-title">Connect your home</h2>
+        <p class="intro">Sign in with your LUXiDOM account to connect it to Google Home.</p>
+        <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true" data-kind="unavailable">Account linking is not available yet</div>
+        <form id="link-form" aria-describedby="status privacy-note" aria-busy="false">
+          <fieldset id="credentials" disabled>
+            <legend class="sr-only">LUXiDOM sign-in details</legend>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required maxlength="320">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your LUXiDOM password" required>
+            <button id="link-button" type="submit">Sign in &amp; link account</button>
+          </fieldset>
+        </form>
+        <p id="privacy-note" class="privacy">Your credentials are sent only to the configured LUXiDOM authorization service, never to Google. Google receives a one-time authorization code after successful sign-in.</p>
+        <div class="help"><span aria-hidden="true">↗</span><p>Start account linking from the <strong>Google Home app</strong>. You can unlink your account there at any time.</p></div>
+        <noscript><p class="status">JavaScript is required for secure account linking. Account linking is not available yet.</p></noscript>
+      </div>
+      <footer>LUXiDOM <span aria-hidden="true">·</span> Google Home account linking</footer>
+    </section>
+  </main>
+</body>
+</html>

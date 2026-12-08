@@ -1,0 +1,9 @@
+{
+  "name": "luxidom-google-home-linking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static account-linking frontend; requires a separately deployed authorization backend.",
+  "scripts": { "build": "node tools/build.js", "test": "node --test", "start": "node tools/serve.js", "test:browser": "node tools/browser-smoke.js" },
+  "engines": { "node": ">=20" }
+}
