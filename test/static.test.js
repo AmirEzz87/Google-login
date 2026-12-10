@@ -11,7 +11,7 @@ test('static preview serves HTML, scripts, styling and verified PNG with restric
       assert.equal(response.status, 200, file);
       assert.equal(response.headers.get('cache-control'), 'no-store');
       assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
-      assert.match(response.headers.get('content-security-policy'), /connect-src 'none'/);
+      assert.match(response.headers.get('content-security-policy'), /connect-src https:\/\/kfywvpgsjdixkaspqdmf\.supabase\.co(?:;|$)/);
       if (file === '/') {
         const html = await response.text();
         assert.match(html, /<html lang="en">/);
